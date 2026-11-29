@@ -1,0 +1,42 @@
+{
+  "project_title": "Neural Information Preserving EEG Denoising using Adaptive Artifact Separation",
+  "final_model": "Adaptive_NIPDNet",
+  "model_type": "Hard-routed two-expert framework",
+  "implementation": "adaptive_nipdnet.py",
+  "gate_config": "outputs/adaptive_nipdnet/gate_config.json",
+  "expert_checkpoints": {
+    "B_Normalized": {
+      "path": "outputs/ablation/seed_0/B_Fixed_NIPI/best.pt",
+      "sha256": "d7194fe3bb4ec28cfe7165951303606c9d3fc49c24d0502ad376aa756ef788b2"
+    },
+    "D_Realistic_EOG": {
+      "path": "outputs/realistic_eog/best_realistic_eog.pt",
+      "sha256": "bc1249621c67b4781161f31196b199aed7c2bd45ee4577186283d8cd53c07cb1"
+    }
+  },
+  "normalization_target": 34.74161148071289,
+  "sampling_frequency": 128,
+  "channels": 19,
+  "epoch_samples": 512,
+  "epoch_duration_seconds": 4,
+  "input_unit": "microvolts",
+  "main_benchmark_methods": 9,
+  "artifact_types": [
+    "eog",
+    "emg",
+    "motion",
+    "line",
+    "mixed"
+  ],
+  "snr_levels_db": [
+    -5,
+    0,
+    5
+  ],
+  "main_benchmark_conditions": 15,
+  "bootstrap_subjects": 25,
+  "bootstrap_resamples": 1000,
+  "primary_evaluation_metric": "Joint5",
+  "mean_Joint5": 0.634,
+  "mixed_0dB_Joint5": 0.6598
+}

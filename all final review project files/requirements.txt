@@ -1,0 +1,8 @@
+numpy
+scipy
+scikit-learn
+matplotlib
+pandas
+torch          # only needed for the deep model (train.py)
+mne            # only needed to load real EDF datasets (data_real.py)
+PyWavelets     # only needed for the wavelet baseline
